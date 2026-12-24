@@ -14,7 +14,7 @@ result that differs between the two languages is a bug.
 | [FAQ](faq.md) | Limits, divergences from Go, and known costs |
 
 The rules themselves (dialect arithmetic, codecs, fidelity table, golden
-files) are written once, in the [Go book](../../docs/book/src/introduction.md).
+files) are written once, in the [Go book](https://github.com/RustLangLatam/cobolnum-go/blob/main/docs/book/src/introduction.md).
 These pages cover what differs in Java.
 
 Runnable examples are in `src/test/java/io/github/rustlanglatam/cobolnum/examples`.

@@ -36,7 +36,7 @@ class GoldenRecordTest {
     if (g != null) {
       return g;
     }
-    byte[] src = Files.readAllBytes(Path.of("../record/testdata/" + name + ".cpy"));
+    byte[] src = Files.readAllBytes(Path.of("golden/record/testdata/" + name + ".cpy"));
     var l = Copybooks.parse(src, CopybookOptions.DEFAULT.withDialect(Dialect.GNU_COBOL));
     Item root = l.roots().get(0);
     Schema a = Schema.of(root, RecordConfig.GNU_COBOL);
@@ -74,7 +74,7 @@ class GoldenRecordTest {
   @Test
   void replaysEveryRecordImage() throws IOException {
     Map<String, Schemas> cache = new HashMap<>();
-    List<Map<String, Object>> recs = Json.lines("../record/testdata/golden_record.jsonl");
+    List<Map<String, Object>> recs = Json.lines("golden/record/testdata/golden_record.jsonl");
     assertEquals(575, recs.size());
     Failures f = new Failures();
     int n = 0;

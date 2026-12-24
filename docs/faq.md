@@ -58,7 +58,7 @@ is tuned for speed beyond `BigInteger`, and a store allocates.
 
 ## How do I use it from Gradle or Maven?
 
-Through JitPack until the Maven Central release; see the root README.
+Through JitPack until the Maven Central release; see the [README](../README.md).
 The artifact is built from the `java/` directory of a GitHub tag.
 
 ## Is it affiliated with IBM or GnuCOBOL?

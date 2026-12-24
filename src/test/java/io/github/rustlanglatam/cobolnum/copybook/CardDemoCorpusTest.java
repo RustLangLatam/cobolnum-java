@@ -22,7 +22,7 @@ class CardDemoCorpusTest {
   private static final Set<String> PROCEDURE_COPYBOOKS =
       Set.of("CSSETATY.cpy", "CSSTRPFY.cpy", "CSUTLDPY.cpy");
   private static final Pattern RECLEN = Pattern.compile("RECLN\\s*[:=]?\\s*(\\d+)");
-  private static final Path DIR = Path.of("../copybook/testdata/carddemo");
+  private static final Path DIR = Path.of("golden/copybook/testdata/carddemo");
 
   @Test
   void parsesTheWholeCorpus() throws IOException {

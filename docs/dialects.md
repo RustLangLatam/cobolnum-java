@@ -44,10 +44,10 @@ digit context is invalid in the same way.
 
 ## Where the rules are written
 
-- [GnuCOBOL](../../docs/book/src/dialects/gnucobol.md)
-- [IBM Enterprise COBOL](../../docs/book/src/dialects/ibm-enterprise.md)
-- [IBM ILE COBOL](../../docs/book/src/dialects/ibm-ile.md)
-- [Fidelity](../../docs/book/src/fidelity.md): which rules a golden file
+- [GnuCOBOL](https://github.com/RustLangLatam/cobolnum-go/blob/main/docs/book/src/dialects/gnucobol.md)
+- [IBM Enterprise COBOL](https://github.com/RustLangLatam/cobolnum-go/blob/main/docs/book/src/dialects/ibm-enterprise.md)
+- [IBM ILE COBOL](https://github.com/RustLangLatam/cobolnum-go/blob/main/docs/book/src/dialects/ibm-ile.md)
+- [Fidelity](https://github.com/RustLangLatam/cobolnum-go/blob/main/docs/book/src/fidelity.md): which rules a golden file
   verifies, which an IBM manual documents, and which this module chose.
 
 The IBM cases are checked against `testdata/golden_ibm.jsonl`, derived by an

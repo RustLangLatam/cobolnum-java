@@ -80,7 +80,7 @@ class GoldenEditTest {
 
   @Test
   void replaysEveryEditedMove() throws IOException {
-    List<Map<String, Object>> cases = Json.lines("../edit/testdata/golden_edit.jsonl");
+    List<Map<String, Object>> cases = Json.lines("golden/edit/testdata/golden_edit.jsonl");
     assertEquals(4668, cases.size());
     Map<String, Integer> counts = new HashMap<>();
     Failures f = new Failures();
@@ -103,7 +103,7 @@ class GoldenEditTest {
 
   @Test
   void replaysEveryPictureVerdict() throws IOException {
-    List<Map<String, Object>> cases = Json.lines("../edit/testdata/pictures.jsonl");
+    List<Map<String, Object>> cases = Json.lines("golden/edit/testdata/pictures.jsonl");
     assertEquals(1600, cases.size());
     int divergent = 0;
     Failures f = new Failures();
@@ -241,7 +241,7 @@ class GoldenEditTest {
 
   @Test
   void replaysEveryDocumentedDivergence() throws IOException {
-    List<Map<String, Object>> cases = Json.lines("../edit/testdata/divergence.jsonl");
+    List<Map<String, Object>> cases = Json.lines("golden/edit/testdata/divergence.jsonl");
     assertEquals(309, cases.size());
     Failures f = new Failures();
     for (Map<String, Object> d : cases) {
@@ -274,7 +274,7 @@ class GoldenEditTest {
 
   @Test
   void refusesWhatCobcRefuses() throws IOException {
-    List<Map<String, Object>> cases = Json.lines("../edit/testdata/rejected.jsonl");
+    List<Map<String, Object>> cases = Json.lines("golden/edit/testdata/rejected.jsonl");
     assertEquals(38, cases.size());
     for (Map<String, Object> c : cases) {
       try {

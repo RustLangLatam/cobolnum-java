@@ -11,7 +11,7 @@
 
   <name>cobolnum</name>
   <description>COBOL fixed-point decimal arithmetic for Java. The same digits as the original program, never a float.</description>
-  <url>https://github.com/RustLangLatam/cobolnum-go</url>
+  <url>https://github.com/RustLangLatam/cobolnum-java</url>
 
   <licenses>
     <license>
@@ -35,9 +35,9 @@
   </developers>
 
   <scm>
-    <connection>scm:git:https://github.com/RustLangLatam/cobolnum-go.git</connection>
-    <developerConnection>scm:git:ssh://git@github.com/RustLangLatam/cobolnum-go.git</developerConnection>
-    <url>https://github.com/RustLangLatam/cobolnum-go</url>
+    <connection>scm:git:https://github.com/RustLangLatam/cobolnum-java.git</connection>
+    <developerConnection>scm:git:ssh://git@github.com/RustLangLatam/cobolnum-java.git</developerConnection>
+    <url>https://github.com/RustLangLatam/cobolnum-java</url>
   </scm>
 
   <properties>
@@ -105,7 +105,7 @@
         <artifactId>maven-surefire-plugin</artifactId>
         <version>3.2.5</version>
         <configuration>
-          <!-- The golden files are shared with the Go module: ../testdata and friends. -->
+          <!-- The golden files are copies of the Go module's, under golden/ (see golden/SOURCE). -->
           <argLine>@{argLine} -Xmx1g</argLine>
         </configuration>
       </plugin>

@@ -1,0 +1,6 @@
+cobolnum-go v0.2.0 faca5c8f9e4b06e58f1f04c00a9f51df2db097e7
+
+Every file under golden/ is a byte copy of the same path in cobolnum-go at this
+commit (golden/testdata is cobolnum-go/testdata, golden/edit/testdata is
+cobolnum-go/edit/testdata, and so on). CI checks it; to update, copy the files
+from a newer cobolnum-go tag and change the first line.

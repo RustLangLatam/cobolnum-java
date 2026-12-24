@@ -653,7 +653,7 @@ class RecordTest {
     List<byte[]> flat = new ArrayList<>();
     List<byte[]> lines = new ArrayList<>();
     for (Map<String, Object> g :
-        io.github.rustlanglatam.cobolnum.testkit.Json.lines("../record/testdata/golden_record.jsonl")) {
+        io.github.rustlanglatam.cobolnum.testkit.Json.lines("golden/record/testdata/golden_record.jsonl")) {
       String name = (String) g.get("case");
       if (name.equals("flat")) {
         flat.add(HEX.parseHex((String) g.get("hex")));
@@ -661,7 +661,7 @@ class RecordTest {
         lines.add(HEX.parseHex((String) g.get("hex")));
       }
     }
-    byte[] img = Files.readAllBytes(Path.of("../record/testdata/golden_flat.dat"));
+    byte[] img = Files.readAllBytes(Path.of("golden/record/testdata/golden_flat.dat"));
     Schema fs = schemaFromFile("flat");
     FixedReader fr = new FixedReader(new ByteArrayInputStream(img), fs.size());
     int i = 0;
@@ -676,7 +676,7 @@ class RecordTest {
       fw.write(rec);
     }
     assertArrayEquals(img, out.toByteArray());
-    byte[] txt = Files.readAllBytes(Path.of("../record/testdata/golden_lines.txt"));
+    byte[] txt = Files.readAllBytes(Path.of("golden/record/testdata/golden_lines.txt"));
     Schema ls = schemaFromFile("lines");
     LineReader lr = new LineReader(new ByteArrayInputStream(txt), LineOptions.DEFAULT.withSize(ls.size()));
     out.reset();
@@ -691,7 +691,7 @@ class RecordTest {
   }
 
   private static Schema schemaFromFile(String name) throws IOException {
-    byte[] src = Files.readAllBytes(Path.of("../record/testdata/" + name + ".cpy"));
+    byte[] src = Files.readAllBytes(Path.of("golden/record/testdata/" + name + ".cpy"));
     Layout l = Copybooks.parse(src, CopybookOptions.DEFAULT.withDialect(Dialect.GNU_COBOL));
     return Schema.of(l.roots().get(0), RecordConfig.GNU_COBOL);
   }
@@ -935,7 +935,7 @@ class RecordTest {
   @Test
   void newThenValidateIsCleanForEveryCopybook() throws IOException {
     int n = 0;
-    try (var ds = Files.newDirectoryStream(Path.of("../record/testdata"), "*.cpy")) {
+    try (var ds = Files.newDirectoryStream(Path.of("golden/record/testdata"), "*.cpy")) {
       for (Path p : ds) {
         n++;
         Layout l =

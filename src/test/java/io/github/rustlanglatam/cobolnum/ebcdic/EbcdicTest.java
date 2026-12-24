@@ -277,7 +277,7 @@ class EbcdicTest {
   @Test
   void againstPythonCodecs() throws IOException {
     Map<String, Object> doc =
-        Json.asMap(Json.parse(Files.readString(Path.of("../ebcdic/testdata/python_codecs.json"))));
+        Json.asMap(Json.parse(Files.readString(Path.of("golden/ebcdic/testdata/python_codecs.json"))));
     Map<String, Object> pages = Json.asMap(doc.get("pages"));
     assertEquals(4, pages.size());
     for (Map.Entry<String, Object> e : pages.entrySet()) {

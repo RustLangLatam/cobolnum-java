@@ -27,7 +27,7 @@ class GoldenNumericTest {
   private static final Pic WIDE = new Pic(31, 16, true);
 
   private static List<Map<String, Object>> load(String family, int expected) throws IOException {
-    List<Map<String, Object>> cases = Json.lines("../testdata/golden_" + family + ".jsonl");
+    List<Map<String, Object>> cases = Json.lines("golden/testdata/golden_" + family + ".jsonl");
     assertEquals(expected, cases.size(), family);
     return cases;
   }

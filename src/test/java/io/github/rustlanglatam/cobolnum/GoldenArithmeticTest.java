@@ -156,7 +156,7 @@ class GoldenArithmeticTest {
 
   @Test
   void replaysEveryGnuCobolCase() throws IOException {
-    List<Map<String, Object>> cases = Json.lines("../testdata/golden.jsonl");
+    List<Map<String, Object>> cases = Json.lines("golden/testdata/golden.jsonl");
     assertEquals(740, cases.size());
     Failures f = new Failures();
     Map<String, Integer> kinds = new HashMap<>();
@@ -178,7 +178,7 @@ class GoldenArithmeticTest {
   @Test
   void replaysEveryCaseUnderTheIbmRules() throws IOException {
     Map<Integer, String> want = new HashMap<>();
-    List<Map<String, Object>> ibm = Json.lines("../testdata/golden_ibm.jsonl");
+    List<Map<String, Object>> ibm = Json.lines("golden/testdata/golden_ibm.jsonl");
     assertEquals(589, ibm.size());
     for (Map<String, Object> r : ibm) {
       want.put(num(r, "id"), str(r, "want"));
@@ -186,7 +186,7 @@ class GoldenArithmeticTest {
     Set<String> arithmetic = Set.of("COMP", "ADD", "SUB", "MUL", "DIV", "DIVZ");
     Failures f = new Failures();
     int differs = 0;
-    for (Map<String, Object> c : Json.lines("../testdata/golden.jsonl")) {
+    for (Map<String, Object> c : Json.lines("golden/testdata/golden.jsonl")) {
       String got = eval(c, true);
       String exp = trimRight(str(c, "want"));
       String w = want.get(num(c, "id"));
