@@ -52,9 +52,10 @@ Go returns `(value, error)`. Java uses the form that fits the case:
 - A condition that COBOL itself reports (a size error in a store, a divide
   remainder) is a field of a result record: `StoreResult`, `DivideResult`.
 - Bad input, such as malformed text or an invalid picture, throws an unchecked
-  exception from the sealed hierarchy under `CobolNumException`:
+  exception from the hierarchy under `CobolNumException`:
   `FormatException`, `SizeException`, `InvalidPictureException`, and one
-  family per package.
+  family per package. Each family is sealed within its package; the root is
+  not, so the library also compiles and runs outside a named module.
 - Where Go wraps a sentinel with `%w` and callers use `errors.Is`, Java
   keeps the wrapped exception as the cause. `CobolNumException.isCausedBy(type)`
   walks the chain.

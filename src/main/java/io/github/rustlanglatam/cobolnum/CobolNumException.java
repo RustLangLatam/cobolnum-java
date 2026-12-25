@@ -1,27 +1,22 @@
 package io.github.rustlanglatam.cobolnum;
 
-import io.github.rustlanglatam.cobolnum.copybook.CopybookException;
-import io.github.rustlanglatam.cobolnum.ebcdic.EbcdicException;
-import io.github.rustlanglatam.cobolnum.edit.EditException;
-import io.github.rustlanglatam.cobolnum.record.RecordException;
-
 /**
- * Root of every error this library throws. The hierarchy is sealed, so a
- * {@code switch} over the direct subclasses is exhaustive.
+ * Root of every error this library throws.
+ *
+ * <p>This class is not sealed: a sealed class may permit subclasses in other
+ * packages only inside a named module, and the sources must also compile
+ * without the module descriptor, for example when copied into another
+ * project. Each family below it ({@link
+ * io.github.rustlanglatam.cobolnum.edit.EditException} and the others) is
+ * sealed within its own package, so a {@code switch} over one family is
+ * exhaustive.
  *
  * <p>The subclasses mirror the sentinel errors of the Go module: malformed text
  * or bytes ({@link FormatException}), a value that does not fit
  * ({@link SizeException}), an unusable picture ({@link InvalidPictureException})
  * and one family per sub-package.
  */
-public abstract sealed class CobolNumException extends RuntimeException
-    permits FormatException,
-        SizeException,
-        InvalidPictureException,
-        EditException,
-        EbcdicException,
-        CopybookException,
-        RecordException {
+public abstract class CobolNumException extends RuntimeException {
   private static final long serialVersionUID = 1L;
 
   /**

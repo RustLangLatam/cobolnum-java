@@ -28,8 +28,9 @@
  * (zoned), COMP, COMP-4, BINARY and COMP-5 (binary), and COMP-1 and COMP-2
  * ({@link io.github.rustlanglatam.cobolnum.FloatFormat}).
  *
- * <p>Errors are unchecked and form the sealed hierarchy rooted at
- * {@link io.github.rustlanglatam.cobolnum.CobolNumException}.
+ * <p>Errors are unchecked and form the hierarchy rooted at
+ * {@link io.github.rustlanglatam.cobolnum.CobolNumException}; each family
+ * below the root is sealed within its package.
  *
  * <p>Unless a method says otherwise, a {@code null} argument throws
  * {@link NullPointerException}.

@@ -30,8 +30,9 @@ ERROR, and the COMP-3, zoned and binary storage formats.
 
 It is the Java implementation of [cobolnum-go](https://github.com/RustLangLatam/cobolnum-go).
 The two have the same scope, the same rules and the same names where the
-languages allow, and both replay the same GnuCOBOL golden files. Versions
-follow the Go module: `v0.2.0` here matches `v0.2.0` there.
+languages allow, and both replay the same GnuCOBOL golden files. Minor
+versions follow the Go module: `v0.2.x` here has the scope of `v0.2.x` there,
+and patch releases fix each implementation on its own.
 
 > An independent project. It is not affiliated with or endorsed by IBM or by
 > the GnuCOBOL project.
@@ -54,7 +55,7 @@ Maven:
 <dependency>
   <groupId>com.github.RustLangLatam</groupId>
   <artifactId>cobolnum-java</artifactId>
-  <version>v0.2.0</version>
+  <version>v0.2.1</version>
 </dependency>
 ```
 
@@ -62,7 +63,7 @@ Gradle:
 
 ```groovy
 repositories { maven { url 'https://jitpack.io' } }
-dependencies { implementation 'com.github.RustLangLatam:cobolnum-java:v0.2.0' }
+dependencies { implementation 'com.github.RustLangLatam:cobolnum-java:v0.2.1' }
 ```
 
 Once released to Maven Central, the coordinates are

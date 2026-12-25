@@ -27,7 +27,15 @@ jobs:
           distribution: temurin
           java-version: ${{ matrix.java }}
           cache: maven
-      - run: mvn -B verify
+      - name: Verify, tests on the module path
+        run: mvn -B verify
+      - name: Tests on the classpath (unnamed module)
+        run: mvn -B test -Dsurefire.useModulePath=false
+      - name: Exception classes load from the built jar in the unnamed module
+        run: |
+          jar=$(ls target/cobolnum-*.jar | grep -v -- -sources)
+          mvn -B test -Dsurefire.useModulePath=false \
+            -Dtest=ClasspathLoadingTest -Dcobolnum.jar="$PWD/$jar"
 
   golden:
     name: Golden files equal cobolnum-go
